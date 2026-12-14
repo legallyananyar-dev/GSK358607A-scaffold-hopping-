@@ -1,0 +1,13 @@
+Ligand,Seed,Best_Score_kcal_mol,Pose2_Score_kcal_mol,Mean_Top3_kcal_mol
+GSK358607A,42,-8.6,-8.53,-8.41
+GSK358607A,123,-8.51,-8.5,-8.37
+GSK358607A,777,-8.58,-8.56,-8.42
+GSK358607A,2026,-8.59,-8.55,-8.38
+Q203_HUU_Control,42,-9.83,-9.66,-9.68
+Q203_HUU_Control,123,-9.76,-9.68,-9.66
+Q203_HUU_Control,777,-9.94,-9.56,-9.59
+Q203_HUU_Control,2026,-10.0,-9.75,-9.77
+QOA_Analog_6m,42,-8.83,-8.6,-8.56
+QOA_Analog_6m,123,-8.86,-8.56,-8.63
+QOA_Analog_6m,777,-8.86,-8.45,-8.56
+QOA_Analog_6m,2026,-8.78,-8.58,-8.63

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scaffold hopping for QcrB inhibitors: a 2D to 3D funnel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F6F8;--card:#fff;--ink:#11222D;--mute:#4C6270;--line:#CBD7DE;--teal:#0B7A85;--violet:#5A3FD0;--amber:#C98400;--onteal:#fff;--onviolet:#fff;--onamber:#11222D;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1A22;--card:#14252F;--ink:#E6EEF3;--mute:#9DB2BF;--line:#27404E;--teal:#43C3CF;--violet:#A594FF;--amber:#F2B63C;--onteal:#08161c;--onviolet:#10092e;--onamber:#1b1300}}
+:root[data-theme="dark"]{--bg:#0E1A22;--card:#14252F;--ink:#E6EEF3;--mute:#9DB2BF;--line:#27404E;--teal:#43C3CF;--violet:#A594FF;--amber:#F2B63C;--onteal:#08161c;--onviolet:#10092e;--onamber:#1b1300}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Figtree",system-ui,sans-serif;line-height:1.1;margin:0}
+header{padding:8px 0 22px;border-bottom:3px solid var(--ink)}
+h1{font-size:clamp(2rem,6.5vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+.sub{margin:12px 0 0;font-size:1.1rem;color:var(--mute);max-width:60ch}
+.by{margin:14px 0 0;font-size:.95rem;color:var(--mute)}
+section{margin-top:28px}
+h2{font-size:1.5rem;font-weight:800;margin-bottom:10px}
+h3{font-size:1.05rem;font-weight:600;margin-bottom:4px}
+p{margin:0 0 10px;max-width:68ch}
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}.funnel-row{grid-template-columns:minmax(300px,.9fr) 1.1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card.k{border-left:6px solid var(--teal)}
+.card.v{border-left:6px solid var(--violet)}
+.card.a{border-left:6px solid var(--amber)}
+svg{display:block;width:100%;height:auto}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.cap{font-size:.88rem;color:var(--mute);margin:8px 4px 2px}
+ul{margin:6px 0 0;padding-left:20px}li{margin:4px 0}
+.stage{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.stage:first-child{border-top:0;padding-top:0}
+.dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.d1{background:var(--teal);color:var(--onteal)}.d2{background:var(--violet);color:var(--onviolet)}.d4{background:var(--amber);color:var(--onamber)}
+.tl{display:grid;gap:10px}
+@media(min-width:760px){.tl{grid-template-columns:repeat(4,1fr)}}
+.tl .card{padding:12px}
+.tl b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem}
+footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--mute)}
+.lbl{font-family:"Figtree",sans-serif;font-size:11.5px;fill:var(--ink)}
+.lbl-m{font-family:"Figtree",sans-serif;font-size:10.5px;fill:var(--mute)}
+.atom{font-family:"Figtree",sans-serif;font-size:12px;font-weight:700;fill:var(--ink)}
+.bond{stroke:var(--ink);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.t-teal{fill:var(--onteal);font-family:"Figtree",sans-serif;font-size:13px;font-weight:700}
+.t-viol{fill:var(--onviolet);font-family:"Figtree",sans-serif;font-size:13px;font-weight:700}
+.t-amb{fill:var(--onamber);font-family:"Figtree",sans-serif;font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Hopping to a better core for TB: a 2D to 3D screening funnel</h1>
+<p class="sub">Proposed method for finding new scaffolds that keep the activity of 2-(quinolin-4-yloxy)acetamides against the QcrB target of <i>M. tuberculosis</i>, but fix their weak drug-like properties.</p>
+<p class="by">Ananya Raghu, B.Pharm, Mumbai University. Draft for discussion with Dr. Ravindra Wavhale.</p>
+</header>
+
+<section>
+<h2>The problem</h2>
+<div class="grid two">
+<div class="card k">
+<h3>A potent series with weak spots</h3>
+<p>The quinoline acetamides reach MICs of 0.05 to 0.09 µM (Pissinate 2016, Borsoi 2022) and block QcrB, part of the bacterium’s energy-making respiratory chain.</p>
+<p>But the amide is likely cut by enzymes, and early leads had poor solubility. Fixing the amide on the same core cost potency in earlier attempts.</p>
+</div>
+<div class="card v">
+<h3>The hop we want to test</h3>
+<p>Borsoi 2022 ends by noting work on the link between the Telacebec core (imidazo[1,2-a]pyridine) and the quinoline ring. We treat that as a scaffold hop: change the core, keep what the target recognises.</p>
+<p>The test is whether a new core can match the 3D shape of the actives, not just their 2D drawing.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>What must survive the hop</h2>
+<div class="fig">
+<svg viewBox="0 0 360 190" role="img" aria-label="Quinoline acetamide with three key regions marked">
+<polygon class="bond" points="50,38 69.05,49 69.05,71 50,82 30.95,71 30.95,49"/>
+<polygon class="bond" points="88.1,38 107.15,49 107.15,71 88.1,82 69.05,71 69.05,49"/>
+<circle cx="88.1" cy="82" r="11" fill="var(--teal)"/>
+<text class="atom" x="88.1" y="86.5" text-anchor="middle" style="fill:var(--onteal)">N</text>
+<text class="lbl-m" x="118" y="76">CH3</text>
+<text class="lbl-m" x="6" y="40">OMe</text>
+<path class="bond" d="M88.1 38 L88.1 22 L112 10 L136 22"/>
+<text class="atom" x="82" y="25">O</text>
+<path class="bond" d="M136 22 L136 40"/><path class="bond" d="M142 22 L142 40"/>
+<text class="atom" x="130" y="54">O</text>
+<path class="bond" d="M136 22 L160 10"/>
+<circle cx="170" cy="14" r="11" fill="var(--amber)"/>
+<text class="atom" x="170" y="18.5" text-anchor="middle" style="fill:var(--onamber)">NH</text>
+<path class="bond" d="M181 14 L205 24"/>
+<polygon class="bond" points="225,10 244,21 244,43 225,54 206,43 206,21" transform="translate(0,6)"/>
+<path class="bond" d="M244 38 L272 38"/>
+<ellipse cx="300" cy="40" rx="34" ry="26" fill="var(--violet)" opacity=".22" stroke="var(--violet)" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text class="lbl" x="300" y="43" text-anchor="middle">bulky tail</text>
+<line x1="88" y1="93" x2="88" y2="118" stroke="var(--teal)" stroke-width="1.5"/>
+<text class="lbl" x="88" y="132" text-anchor="middle" style="font-weight:700">basic N</text>
+<text class="lbl-m" x="88" y="145" text-anchor="middle">near T313, M342 in QcrB</text>
+<line x1="170" y1="25" x2="170" y2="118" stroke="var(--amber)" stroke-width="1.5"/>
+<text class="lbl" x="196" y="132" text-anchor="middle" style="font-weight:700">amide NH</text>
+<text class="lbl-m" x="196" y="145" text-anchor="middle">a methyl beside it kills activity</text>
+<line x1="300" y1="68" x2="300" y2="118" stroke="var(--violet)" stroke-width="1.5"/>
+<text class="lbl" x="304" y="132" text-anchor="middle" style="font-weight:700">hydrophobic pocket</text>
+<text class="lbl-m" x="304" y="145" text-anchor="middle">naphthyl, piperidinyl-phenyl</text>
+<text class="lbl-m" x="6" y="178">Mirror-image tails differ eightfold in potency (6j vs 6k): the pocket is 3D and chiral.</text>
+</svg>
+</div>
+<p class="cap">The new scaffold replaces the quinoline rings on the left but must reproduce these three features in space.</p>
+</section>
+
+<section>
+<h2>The screening funnel</h2>
+<div class="grid funnel-row">
+<div class="fig">
+<svg viewBox="0 0 360 280" role="img" aria-label="Four-stage funnel from many candidate scaffolds to a few docked hits">
+<polygon points="10,4 350,4 320,62 40,62" fill="var(--teal)"/>
+<text class="t-teal" x="180" y="38" text-anchor="middle">1. 2D filter</text>
+<polygon points="40,70 320,70 290,128 70,128" fill="var(--violet)"/>
+<text class="t-viol" x="180" y="104" text-anchor="middle">2. 3D shape + ESP</text>
+<polygon points="70,136 290,136 260,194 100,194" fill="var(--violet)" opacity=".8"/>
+<text class="t-viol" x="180" y="170" text-anchor="middle">3. Pharmacophore</text>
+<polygon points="100,202 260,202 230,260 130,260" fill="var(--amber)"/>
+<text class="t-amb" x="180" y="236" text-anchor="middle">4. Dock in QcrB</text>
+<text class="lbl-m" x="180" y="276" text-anchor="middle">many candidate cores to a few ranked hits</text>
+</svg>
+</div>
+<div class="card">
+<div class="stage"><div class="dot d1">1</div><div><h3>2D filter (cheap)</h3>
+<ul><li>Embed candidate cores and reference actives (6m, 9c, 5s) with ChemBERTa, or a fragment-aware model such as FragBERTa.</li><li>Keep molecules near the actives in embedding space but with a different Murcko scaffold, so they are real hops.</li></ul></div></div>
+<div class="stage"><div class="dot d2">2</div><div><h3>3D shape and electrostatics</h3>
+<ul><li>Generate conformers in RDKit and overlay each candidate on the actives.</li><li>Score shape similarity and electrostatic potential (ESP) similarity, using the facility’s tools if available.</li></ul></div></div>
+<div class="stage"><div class="dot d2">3</div><div><h3>Pharmacophore check</h3>
+<ul><li>Does the hop keep the basic nitrogen position, the amide NH and the hydrophobic tail in the same places?</li></ul></div></div>
+<div class="stage"><div class="dot d4">4</div><div><h3>Docking and properties</h3>
+<ul><li>Dock the survivors into the QcrB site and apply solubility, metabolic stability and permeability filters.</li><li>Report model uncertainty so speculative hops are flagged.</li></ul></div></div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>What a hop looks like</h2>
+<div class="fig">
+<svg viewBox="0 0 360 150" role="img" aria-label="Quinoline core replaced by an imidazopyridine core with the same features">
+<polygon class="bond" points="50,38 69.05,49 69.05,71 50,82 30.95,71 30.95,49"/>
+<polygon class="bond" points="88.1,38 107.15,49 107.15,71 88.1,82 69.05,71 69.05,49"/>
+<circle cx="88.1" cy="82" r="10" fill="var(--teal)"/>
+<text class="atom" x="88.1" y="86.5" text-anchor="middle" style="fill:var(--onteal)">N</text>
+<text class="lbl" x="88" y="112" text-anchor="middle" style="font-weight:700">quinoline</text>
+<text class="lbl-m" x="88" y="125" text-anchor="middle">current core</text>
+<path d="M150 62 H206" stroke="var(--ink)" stroke-width="2.4" fill="none"/>
+<polygon points="206,54 220,62 206,70" fill="var(--ink)"/>
+<text class="lbl" x="184" y="48" text-anchor="middle">hop</text>
+<polygon class="bond" points="260,38 279.05,49 279.05,71 260,82 240.95,71 240.95,49"/>
+<polygon class="bond" points="279.05,49 299.98,42.2 312.93,60 299.98,77.8 279.05,71"/>
+<circle cx="299.98" cy="42.2" r="10" fill="var(--teal)"/>
+<text class="atom" x="299.98" y="46.7" text-anchor="middle" style="fill:var(--onteal)">N</text>
+<text class="atom" x="271" y="76">N</text>
+<text class="lbl" x="272" y="112" text-anchor="middle" style="font-weight:700">imidazo[1,2-a]pyridine</text>
+<text class="lbl-m" x="272" y="125" text-anchor="middle">Telacebec-type core</text>
+<text class="lbl-m" x="6" y="145">The teal nitrogen must land where the quinoline nitrogen sits. Stage 2 and 3 test exactly that.</text>
+</svg>
+</div>
+<p class="cap">Schematic only. The real atom positions and substituents come from the 3D overlay.</p>
+</section>
+
+<section>
+<h2>How we judge success</h2>
+<div class="grid two">
+<div class="card v"><h3>A hop counts if</h3>
+<ul><li>The Murcko scaffold is truly different from the quinoline series.</li><li>It matches the actives in 3D shape, ESP and pharmacophore.</li><li>It scores plausibly in QcrB and passes property filters.</li></ul></div>
+<div class="card a"><h3>My contribution</h3>
+<ul><li>Curate Mtb and QcrB data from ChEMBL and the two papers (pMIC, cleaned, scaffold split).</li><li>Build the featurisation and the 2D to 3D pipeline.</li><li>Add uncertainty and an applicability-domain check, since hops sit outside the training data.</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>Plan, remote, 23 December to April</h2>
+<div class="tl">
+<div class="card"><b>Weeks 1 to 2</b>Read both papers and scaffold hopping reviews.</div>
+<div class="card"><b>Weeks 2 to 5</b>Data curation and a baseline model.</div>
+<div class="card"><b>Weeks 5 to 10</b>Run the funnel on candidate cores.</div>
+<div class="card"><b>Weeks 10 onward</b>Evaluate, write up, review with mentor.</div>
+</div>
+<p class="cap" style="margin-top:10px">About 4 to 10 hours a week, remote, with one optional visit to the facility.</p>
+</section>
+
+<footer>
+Sources: Borsoi et al., ACS Med. Chem. Lett. 2022, 13, 1337; Pissinate et al., ACS Med. Chem. Lett. 2016, 7, 235. The funnel design and tool choices are my proposal, not from the papers.
+</footer>
+</div>
+</body>
+</html>
